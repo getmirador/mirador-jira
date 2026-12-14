@@ -1,6 +1,6 @@
 # Jira for Mirador
 
-A [Mirador](https://github.com/sodre90/mirador) plugin: a workspace's Jira project in a tab beside the chat, where you see your issues and the sprint, change them in a click, and hand them to the agent.
+A [Mirador](https://github.com/getmirador/mirador) plugin: a workspace's Jira project in a tab beside the chat, where you see your issues and the sprint, change them in a click, and hand them to the agent.
 
 ![The sprint as a board of its statuses](docs/sprint.png)
 
@@ -27,7 +27,7 @@ A [Mirador](https://github.com/sodre90/mirador) plugin: a workspace's Jira proje
 
 Everything goes through the [Atlassian CLI](https://developer.atlassian.com/cloud/acli/) (`acli`) signed in on your computer: `acli jira auth login --web`. The plugin keeps no copy of your issues beyond what the tab shows. It needs Mirador with plugin API 7, and is tested with acli 1.3.
 
-To install it, add `https://github.com/sodre90/mirador-jira.git` in Settings → Plugins.
+To install it, add `https://github.com/getmirador/mirador-jira.git` in Settings → Plugins.
 
 ## Developing
 
