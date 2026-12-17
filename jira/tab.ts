@@ -146,6 +146,10 @@ export class JiraTab implements WorkspaceTab<TabState> {
     private readonly now: () => number = Date.now,
   ) {}
 
+  resetWorkspace(workspaceId: string) {
+    this.caches.delete(workspaceId);
+  }
+
   private cacheOf(context: WorkspaceTabContext) {
     const known = this.caches.get(context.workspace.id);
     if (known) return known;

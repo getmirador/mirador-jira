@@ -25,7 +25,7 @@ A [Mirador](https://github.com/getmirador/mirador) plugin: a workspace's Jira pr
 
 ![The escalations' own view](docs/escalations.png)
 
-Everything goes through the [Atlassian CLI](https://developer.atlassian.com/cloud/acli/) (`acli`) signed in on your computer: `acli jira auth login --web`. The plugin keeps no copy of your issues beyond what the tab shows. It needs Mirador with plugin API 7, and is tested with acli 1.3.
+Everything goes through the [Atlassian CLI](https://developer.atlassian.com/cloud/acli/) (`acli`) signed in on your computer: `acli jira auth login --web`. The plugin keeps no copy of your issues beyond what the tab shows. Workspace project links, extra sources, saved JQL views, preferences, and custom prompts export and import through Mirador's **Settings › Export and import** (Plugin API 39); tested with acli 1.3.
 
 To install it, add `https://github.com/getmirador/mirador-jira.git` in Settings → Plugins.
 

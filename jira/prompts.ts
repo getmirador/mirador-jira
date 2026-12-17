@@ -117,7 +117,9 @@ export function planValues(issue: Issue, detail: Detail | null, children: Issue[
 /** One level's stored texts, as far as they are texts of known messages. */
 export function promptLevelOf(value: unknown): Partial<Record<PromptKind, string>> {
   if (!value || typeof value !== "object") return {};
-  return Object.fromEntries(Object.entries(value).filter(([kind, text]) => kind in PROMPTS && typeof text === "string")) as Partial<Record<PromptKind, string>>;
+  return Object.fromEntries(
+    Object.entries(value).filter(([kind, text]) => Object.hasOwn(PROMPTS, kind) && typeof text === "string"),
+  ) as Partial<Record<PromptKind, string>>;
 }
 
 /**

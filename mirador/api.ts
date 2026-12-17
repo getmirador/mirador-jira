@@ -1,7 +1,7 @@
 /**
- * Mirador's canvas plugin API, version 7, as this plugin uses it: a workspace tab and its view. Mirador doesn't publish
- * these types yet, so this is a copy of its shared/canvas-plugins.ts and of the `window.mirador` bridge in its
- * shared/canvas-document.ts.
+ * Mirador's canvas plugin API, version 39, as this plugin uses it: a workspace tab, workspace transfer, and its view.
+ * Mirador doesn't publish these types yet, so this is a copy of its shared/canvas-plugins.ts and of the
+ * `window.mirador` bridge in its shared/canvas-document.ts.
  */
 
 export interface CanvasPluginStorage {
@@ -33,10 +33,46 @@ export interface WorkspaceTab<State = unknown> {
   action?(action: unknown, context: WorkspaceTabContext): unknown;
 }
 
+export interface PluginProfile {
+  id: string;
+  name: string;
+  agent: string;
+  model: { id: string; name: string } | null;
+  effort: string | null;
+}
+
+export interface PluginWorkspaceTransferContext {
+  workspace: PluginWorkspace;
+  storage: CanvasPluginStorage;
+  sharedStorage: CanvasPluginStorage;
+  profiles(): PluginProfile[];
+  changed(): void;
+}
+
+export interface PluginWorkspaceTransferPlan {
+  state: "new" | "same" | "different";
+  differs?: string[];
+  needs?: string[];
+  cautions?: string[];
+}
+
+export interface PluginWorkspaceTransfer {
+  exportWorkspace(
+    context: Pick<PluginWorkspaceTransferContext, "workspace" | "storage" | "sharedStorage" | "profiles">,
+    options: { includeSecrets: boolean },
+  ): Record<string, unknown> | null | undefined | Promise<Record<string, unknown> | null | undefined>;
+  planImportWorkspace(
+    data: Record<string, unknown>,
+    context: Pick<PluginWorkspaceTransferContext, "workspace" | "storage" | "sharedStorage" | "profiles">,
+  ): PluginWorkspaceTransferPlan | Promise<PluginWorkspaceTransferPlan>;
+  importWorkspace(data: Record<string, unknown>, context: PluginWorkspaceTransferContext): void | Promise<void>;
+}
+
 export interface CanvasHost {
   items: Record<string, never>;
   tools: Record<string, never>;
   workspaceTab?: WorkspaceTab;
+  workspaceTransfer?: PluginWorkspaceTransfer;
 }
 
 /** `window.mirador` in the view's frame, in a workspace tab. */
